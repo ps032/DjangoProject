@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if country %}Пътувания до {{ country.name }}{% else %}Пътеписи{% endif %}{% endblock %}
+{% block content %}
+<section class="breadcrumb-area background-img" data-background-image="{% static 'images/breadcrumb/breadcrumb-bg.jpg' %}">
+  <div class="container"><div class="row justify-content-center"><div class="col-lg-10 text-center">
+    <span class="eyebrow text-main-600">Дневник на пътешественика</span>
+    <h1 class="breadcrumb-title tw-mt-5">{% if country %}{{ country.name }}{% else %}Пътеписи{% endif %}</h1>
+    <p class="travel-intro">{% if country %}Лични истории и любими места от {{ country.name }}.{% else %}Нови места, незабравими срещи и истории, които си струва да разкажеш.{% endif %}</p>
+    {% if not country %}<form class="trip-search" method="get" action="{% url 'trip_list' %}"><input type="search" name="q" value="{{ query }}" placeholder="Потърси пътуване по заглавие" aria-label="Търсене по заглавие"><button class="primary-btn bg-main-600 text-white tw-px-10 tw-py-5 fs-15 text-capitalize fw-bold font-heading tw-rounded-4xl" type="submit">Търси <i class="ph ph-magnifying-glass tw-ms-2"></i></button></form>{% endif %}
+  </div></div></div>
+</section>
+<section class="travel-listing"><div class="container"><div class="row align-items-end travel-section-heading"><div class="col-md-8"><span class="eyebrow">Колекцията</span><h2 class="tw-text-4xl tw-mt-3">{% if query %}Резултати за „{{ query }}“{% elif country %}Истории от {{ country.name }}{% else %}Последни пътешествия{% endif %}</h2></div><div class="col-md-4 text-md-end text-main-600">{{ trips|length }} пътувания</div></div>
+  {% if trips %}<div class="row">{% for trip in trips %}<div class="col-xl-4 col-md-6 tw-mb-8" data-aos="fade-up" data-aos-delay="{% cycle '100' '200' '300' %}">
+    <article class="blog-three-wrap blog-ip-wrap travel-story-card">
+      <a class="blog-three-thumb d-block overflow-hidden" href="{% url 'trip_detail' trip.pk %}">{% if forloop.counter|divisibleby:2 %}<img class="travel-story-image w-100" src="{% static 'images/blog/blog-three-thumb2.jpg' %}" alt="Пътуване до {{ trip.country.name }}">{% else %}<img class="travel-story-image w-100" src="{% static 'images/blog/blog-three-thumb1.jpg' %}" alt="Пътуване до {{ trip.country.name }}">{% endif %}</a>
+      <div class="blog-ip-content tw-p-8"><div class="blog-three-meta tw-mb-5"><ul class="d-flex tw-gap-4 align-items-center"><li class="d-inline-flex align-items-center tw-gap-2"><i class="ph ph-calendar-blank tw-text-xl text-main-600"></i>{{ trip.date|date:"j.m.Y" }}</li><li><a class="travel-country-pill" href="{% url 'country_trips' trip.country.pk %}">{{ trip.country.name }}</a></li></ul></div>
+        <h3 class="blog-three-title tw-text-2xl tw-mb-5"><a class="hover-text-secondary" href="{% url 'trip_detail' trip.pk %}">{{ trip.title }}</a></h3><p class="text-main-600 tw-mb-6">{{ trip.story|truncatewords:23 }}</p><div class="travel-read"><a class="primary-btn bg-main-600 text-white tw-py-4 tw-px-8 fs-15 text-capitalize fw-bold font-heading tw-gap-2 d-inline-flex align-items-center tw-rounded-4xl" href="{% url 'trip_detail' trip.pk %}">Прочети историята <i class="ph ph-arrow-up-right"></i></a></div>
+      </div>
+    </article>
+  </div>{% endfor %}</div>{% else %}<div class="travel-empty"><i class="ph ph-compass tw-text-5xl text-main-600"></i><h3 class="tw-text-3xl tw-mt-5">{% if query %}Не открихме такова пътуване{% else %}Първата история те очаква{% endif %}</h3><p class="text-main-600 tw-mb-6">{% if query %}Пробвай с друга дума или разгледай всички пътеписи.{% else %}Добави пътуване и започни своята колекция от спомени.{% endif %}</p><a class="primary-btn bg-main-600 text-white tw-py-4 tw-px-8 fs-15 text-capitalize fw-bold font-heading tw-rounded-4xl" href="{% if query %}{% url 'trip_list' %}{% else %}{% url 'trip_add' %}{% endif %}">{% if query %}Всички пътувания{% else %}Добави пътуване{% endif %} <i class="ph ph-arrow-up-right"></i></a></div>{% endif %}
+</div></section>
+{% endblock %}

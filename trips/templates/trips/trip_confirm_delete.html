@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Изтриване на пътуване{% endblock %}
+{% block content %}
+<section class="breadcrumb-area background-img" data-background-image="{% static 'images/breadcrumb/breadcrumb-bg.jpg' %}"><div class="container"><div class="row justify-content-center"><div class="col-lg-10 text-center"><span class="eyebrow">Потвърждение</span><h1 class="breadcrumb-title tw-mt-5">Изтриване</h1></div></div></div></section>
+<section class="travel-listing"><div class="container travel-form-shell"><div class="travel-form text-center"><span class="ph ph-warning-circle text-main-600" style="font-size:58px"></span><h2 class="tw-text-4xl tw-mt-5">Изтриване на пътуването?</h2><p class="text-main-600 tw-my-6">Историята „{{ trip.title }}“ ще бъде премахната.</p><form method="post" class="travel-actions">{% csrf_token %}<button class="primary-btn bg-main-600 text-white tw-py-4 tw-px-8 fs-15 text-capitalize fw-bold font-heading tw-rounded-4xl" type="submit">Да, изтрий</button><a class="primary-btn bg-neutral-200 text-main-600 tw-py-4 tw-px-8 fs-15 text-capitalize fw-bold font-heading tw-rounded-4xl" href="{% url 'trip_detail' trip.pk %}">Отказ</a></form></div></div></section>
+{% endblock %}

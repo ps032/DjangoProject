@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Държави{% endblock %}
+{% block content %}
+<section class="breadcrumb-area background-img" data-background-image="{% static 'images/breadcrumb/breadcrumb-bg.jpg' %}"><div class="container"><div class="row justify-content-center"><div class="col-lg-10 text-center"><span class="eyebrow">Избери следващата посока</span><h1 class="breadcrumb-title tw-mt-5">Дестинации</h1><p class="travel-intro">Разгледай пътеписите по държава и се върни към любимите си места.</p></div></div></div></section>
+<section class="travel-listing"><div class="container"><div class="row align-items-end travel-section-heading"><div class="col-md-8"><span class="eyebrow">Карта на спомените</span><h2 class="tw-text-4xl tw-mt-3">Всички държави</h2></div><div class="col-md-4 text-md-end text-main-600">{{ countries|length }} държави</div></div>
+{% if countries %}<div class="travel-country-grid">{% for country in countries %}<a class="travel-country-card" href="{% url 'country_trips' country.pk %}" data-aos="fade-up" data-aos-delay="{% cycle '100' '200' '300' %}"><strong><i class="ph ph-map-pin tw-me-2 text-main-600"></i>{{ country.name }}</strong><span class="travel-country-count">{{ country.trip_count }} {% if country.trip_count == 1 %}пътуване{% else %}пътувания{% endif %}</span></a>{% endfor %}</div>{% else %}<div class="travel-empty"><h3>Все още няма държави</h3><p>Добави пътуване, за да започнеш своята карта.</p><a class="primary-btn bg-main-600 text-white tw-py-4 tw-px-8 fs-15 text-capitalize fw-bold font-heading tw-rounded-4xl" href="{% url 'trip_add' %}">Добави пътуване</a></div>{% endif %}
+</div></section>
+{% endblock %}

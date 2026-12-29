@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="breadcrumb-area background-img" data-background-image="{% static 'images/breadcrumb/breadcrumb-bg.jpg' %}"><div class="container"><div class="row justify-content-center"><div class="col-lg-10 text-center"><span class="eyebrow">Твоят дневник</span><h1 class="breadcrumb-title tw-mt-5">{% if trip %}Редакция{% else %}Нова история{% endif %}</h1><p class="travel-intro">Запази заглавието, датата, държавата и историята от пътуването.</p></div></div></div></section>
+<section class="travel-listing"><div class="container travel-form-shell"><form class="travel-form" method="post">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="errorlist">{{ form.non_field_errors }}</div>{% endif %}
+  <p>{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</p>
+  <p>{{ form.date.label_tag }}{{ form.date }}{{ form.date.errors }}</p>
+  <p>{{ form.country.label_tag }}{{ form.country }}{{ form.country.errors }}</p>
+  <p>{{ form.story.label_tag }}{{ form.story }}{{ form.story.errors }}</p>
+  <div class="travel-actions"><button class="primary-btn bg-main-600 text-white tw-py-4 tw-px-10 fs-15 text-capitalize fw-bold font-heading tw-rounded-4xl" type="submit">Запази пътуването <i class="ph ph-check tw-ms-2"></i></button><a class="primary-btn bg-neutral-200 text-main-600 tw-py-4 tw-px-8 fs-15 text-capitalize fw-bold font-heading tw-rounded-4xl" href="{% if trip %}{% url 'trip_detail' trip.pk %}{% else %}{% url 'trip_list' %}{% endif %}">Отказ</a></div>
+</form></div></section>
+{% endblock %}

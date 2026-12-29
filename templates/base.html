@@ -1,0 +1,108 @@
+{% load static %}
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>{% block title %}Пътеписи{% endblock %} · Travelor</title>
+  <link rel="shortcut icon" href="{% static 'images/logo/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+  <link rel="stylesheet" href="{% static 'css/nice-select.css' %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <style>
+    .travel-nav { padding-block: 16px; }
+    .travel-nav .logo img { max-width: 180px; }
+    .travel-nav-links { gap: clamp(14px, 2.2vw, 36px); }
+    .travel-nav-links a { color: #172b47; font-size: 15px; font-weight: 600; }
+    .travel-nav-links a:hover { color: #f0ad32; }
+    .travel-nav-links .primary-btn { color: #172b47; }
+    .trip-search { display:flex; gap:10px; max-width:650px; margin:34px auto 0; }
+    .trip-search input { min-height:58px; border:0; border-radius:40px; padding:0 24px; box-shadow:0 12px 35px rgba(13,38,57,.10); }
+    .trip-search button { flex-shrink:0; }
+    .travel-intro { max-width:650px; margin:26px auto 0; color:#526171; font-size:18px; }
+    .travel-listing { padding:100px 0 120px; }
+    .travel-section-heading { margin-bottom:46px; }
+    .travel-story-card { height:100%; overflow:hidden; background:#fff; }
+    .travel-story-card .travel-story-image { height:265px; object-fit:cover; transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+    .travel-story-card:hover .travel-story-image { transform:scale(1.055); }
+    .travel-story-card .blog-ip-content { min-height:245px; display:flex; flex-direction:column; }
+    .travel-story-card .blog-three-title { line-height:1.3; }
+    .travel-country-pill { color:#172b47; background:#f6c04e; border-radius:30px; padding:6px 12px; font-size:12px; font-weight:700; }
+    .travel-story-card .blog-three-meta ul { padding:0; list-style:none; flex-wrap:wrap; }
+    .travel-story-card .blog-three-meta li { font-size:13px; }
+    .travel-read { margin-top:auto; }
+    .travel-empty { padding:48px 25px; border:1px dashed #b9c3cf; border-radius:18px; text-align:center; }
+    .travel-detail { background:#fff; border-radius:18px; padding:clamp(24px,5vw,64px); box-shadow:0 8px 36px rgba(13,38,57,.07); }
+    .travel-detail-title { max-width:900px; margin:15px auto 28px; text-align:center; }
+    .travel-detail-photo { width:100%; max-height:520px; object-fit:cover; border-radius:14px; }
+    .travel-story-copy { max-width:790px; margin:40px auto; color:#435366; font-size:18px; line-height:1.9; white-space:pre-line; }
+    .travel-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .travel-actions .primary-btn { border:0; }
+    .travel-form-shell { max-width:790px; margin:0 auto; }
+    .travel-form { background:#fff; border-radius:18px; padding:clamp(24px,4vw,48px); box-shadow:0 8px 36px rgba(13,38,57,.07); }
+    .travel-form p { margin-bottom:22px; }
+    .travel-form label { display:block; margin-bottom:8px; color:#172b47; font-weight:700; }
+    .travel-form input,.travel-form textarea,.travel-form select { min-height:54px; border:1px solid #dfe4e9; border-radius:9px; padding:12px 16px; color:#172b47; }
+    .travel-form textarea { min-height:190px; resize:vertical; }
+    .travel-form .helptext { display:block; color:#687585; font-size:13px; margin-top:5px; }
+    .travel-form .errorlist { color:#b32318; margin:4px 0; }
+    .travel-country-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .travel-country-card { display:flex; align-items:center; justify-content:space-between; padding:24px; background:white; border-radius:14px; box-shadow:0 4px 18px rgba(0,0,0,.05); transition:transform .25s,box-shadow .25s; }
+    .travel-country-card:hover { transform:translateY(-5px); box-shadow:0 12px 28px rgba(0,0,0,.1); }
+    .travel-country-card strong { color:#172b47; font-size:19px; }
+    .travel-country-count { color:#172b47; background:#f6c04e; padding:7px 12px; border-radius:30px; font-size:12px; font-weight:700; }
+    .travel-footer-links a { color:#172b47; }
+    @media(max-width:991px) { .travel-nav-links { padding:16px 0; } .travel-country-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:575px) { .travel-nav .logo img { max-width:145px; } .travel-listing { padding:65px 0 80px; } .breadcrumb-area { padding:170px 0 130px; } .breadcrumb-title { white-space:normal; } .trip-search { flex-direction:column; } .trip-search button { min-height:54px; justify-content:center; } .travel-country-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body class="bg-neutral-50">
+  <header class="header header-two transition-all">
+    <div class="container-fluid"><nav class="travel-nav d-flex align-items-center justify-content-between">
+      <a class="logo link" href="{% url 'trip_list' %}"><img src="{% static 'images/logo/logo.png' %}" alt="Travelor"></a>
+      <div class="d-none d-lg-flex align-items-center travel-nav-links">
+        <a href="{% url 'trip_list' %}">Пътешествия</a>
+        <a href="{% url 'country_list' %}">Държави</a>
+        <a class="primary-btn bg-main-600 text-white tw-py-4 tw-px-8 fs-15 text-capitalize fw-bold font-heading tw-gap-2 d-inline-flex align-items-center tw-rounded-4xl" href="{% url 'trip_add' %}">Добави пътуване <i class="ph ph-arrow-up-right"></i></a>
+      </div>
+      <button type="button" class="toggle-mobileMenu leading-none d-lg-none text-neutral-800 tw-text-9" aria-label="Отвори меню"><i class="ph ph-list"></i></button>
+    </nav></div>
+  </header>
+  <div class="mobile-menu d-lg-none d-block scroll-sm position-fixed bg-white tw-w-300-px tw-h-screen overflow-y-auto tw-p-6 tw-z-999 tw--translate-x-full tw-pb-68">
+    <button type="button" class="close-button position-absolute tw-end-0 top-0 tw-me-2 tw-mt-2 tw-w-605 tw-h-605 rounded-circle d-flex justify-content-center align-items-center text-neutral-900 bg-neutral-200" aria-label="Затвори меню"><i class="ph ph-x"></i></button>
+    <div class="mobile-menu__inner"><a class="mobile-menu__logo" href="{% url 'trip_list' %}"><img src="{% static 'images/logo/logo.png' %}" alt="Travelor" style="max-width:170px"></a>
+      <ul class="nav-menu d-block tw-mt-8 bg-white tw-px-12 tw-rounded-4xl">
+        <li class="nav-menu__item"><a class="nav-menu__link text-main-600 tw-py-3 fw-medium w-100 d-block" href="{% url 'trip_list' %}">Пътешествия</a></li>
+        <li class="nav-menu__item"><a class="nav-menu__link text-main-600 tw-py-3 fw-medium w-100 d-block" href="{% url 'country_list' %}">Държави</a></li>
+        <li class="nav-menu__item"><a class="nav-menu__link text-main-600 tw-py-3 fw-medium w-100 d-block" href="{% url 'trip_add' %}">Добави пътуване</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="overlay"></div><div class="side-overlay"></div>
+  <div id="scrollSmoother-container">
+    {% block content %}{% endblock %}
+    <footer class="footer position-relative z-1 mt-auto"><div class="container container-two"><div class="footer-wrapper border-top border-dashed border-0 tw-pt-20 tw-pb-20 position-relative z-1"><div class="row gy-5">
+      <div class="col-lg-4"><h4 class="tw-text-2xl tw-mb-5">Пътят продължава</h4><p class="text-main-600">Съхрани местата, срещите и историите от всяко пътуване.</p></div>
+      <div class="col-lg-4"><h4 class="tw-text-2xl tw-mb-5">Разгледай</h4><ul class="d-flex flex-column tw-gap-3 travel-footer-links"><li><a href="{% url 'trip_list' %}">Всички пътеписи</a></li><li><a href="{% url 'country_list' %}">Държави и пътувания</a></li><li><a href="{% url 'trip_add' %}">Добави история</a></li></ul></div>
+      <div class="col-lg-4"><div class="text-lg-end"><span class="eyebrow">Travelor · дневник на пътешественика</span><p class="text-main-600 tw-mt-4">Всяко пътуване има история.</p></div></div>
+    </div></div><div class="border-top border-dashed border-0 tw-py-8"><div class="footer-copyright-wrap d-flex align-items-center justify-content-between flex-wrap"><p class="text-line-1 fw-normal text-main-600">© Travelor · Пътеписи от близо и далеч</p><div class="travel-footer-links d-flex tw-gap-8"><a href="{% url 'trip_list' %}">Начало</a><a href="{% url 'country_list' %}">Държави</a></div></div></div></div></footer>
+  </div>
+  <div class="progress-wrap cursor-big"><svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" /></svg></div>
+  <script src="{% static 'js/jquery-3.7.1.min.js' %}"></script>
+  <script src="{% static 'js/phosphor-icon.js' %}"></script>
+  <script src="{% static 'js/boostrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/nice-select.js' %}"></script>
+  <script src="{% static 'js/swiper-bundle.js' %}"></script>
+  <script src="{% static 'js/purecounter.js' %}"></script>
+  <script src="{% static 'js/wow.js' %}"></script>
+  <script src="{% static 'js/gsap.min.js' %}"></script>
+  <script src="{% static 'js/aos.js' %}"></script>
+  <script src="{% static 'js/SplitText.min.js' %}"></script>
+  <script src="{% static 'js/ScrollTrigger.min.js' %}"></script>
+  <script src="{% static 'js/ScrollSmoother.min.js' %}"></script>
+  <script src="{% static 'js/custom-gsap.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
